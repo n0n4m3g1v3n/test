@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { InteractiveGroup } from 'three/addons/interactive/InteractiveGroup.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-
+const asset = (file) => import.meta.env.BASE_URL + file;
 /*import http from 'http';
 import fs from 'fs/promises';
 
@@ -64,29 +64,29 @@ orbitCtrl.enableDamping = true;
 
 const textureLoader = new THREE.TextureLoader();
 //const startSprite= new THREE.textureLoader.load();
-const colorMap= textureLoader.load("/overall/earthmap1k.jpg");
-const elevMap= textureLoader.load("/overall/earthbump1k.jpg");
-const alphaMap=textureLoader.load("/overall/earthspec1k.jpg");
-const tileMap=textureLoader.load("/overall/final_maybe.jpg");
+const colorMap= textureLoader.load(asset("/overall/earthmap1k.jpg"));
+const elevMap= textureLoader.load(asset("/overall/earthbump1k.jpg"));
+const alphaMap=textureLoader.load(asset("/overall/earthspec1k.jpg"));
+const tileMap=textureLoader.load(asset("/overall/final_maybe.jpg"));
 const regionMap=[
-  textureLoader.load("/regions/africa.jpg"),//0
-  textureLoader.load("/regions/europe.jpg"),//1
-  textureLoader.load("/regions/middle_east.jpg"),//2
-  textureLoader.load("/regions/north_america.jpg"),//3
-  textureLoader.load("/regions/middle_america.jpg"),//4
-  textureLoader.load("/regions/south_america.jpg"),//5  
-  textureLoader.load("/regions/north_asia.jpg"),//6
-  textureLoader.load("/regions/south_east_asia.jpg"),//7
-  textureLoader.load("/regions/east_asia.jpg"),//8
-  textureLoader.load("/regions/oceania.jpg"),//9
-  textureLoader.load("/regions/arctic.jpg"),//10
-  textureLoader.load("/regions/antarctic.jpg")];//11
+  textureLoader.load(asset("/regions/africa.jpg")),//0
+  textureLoader.load(asset("/regions/europe.jpg")),//1
+  textureLoader.load(asset("/regions/middle_east.jpg")),//2
+  textureLoader.load(asset("/regions/north_america.jpg")),//3
+  textureLoader.load(asset("/regions/middle_america.jpg")),//4
+  textureLoader.load(asset("/regions/south_america.jpg")),//5  
+  textureLoader.load(asset("/regions/north_asia.jpg")),//6
+  textureLoader.load(asset("/regions/south_east_asia.jpg")),//7
+  textureLoader.load(asset("/regions/east_asia.jpg")),//8
+  textureLoader.load(asset("/regions/oceania.jpg")),//9
+  textureLoader.load(asset("/regions/arctic.jpg")),//10
+  textureLoader.load(asset("/regions/antarctic.jpg"))];//11
 
 const mapGroup = new THREE.Group();
 scene.add(mapGroup);
 
 const modelLoader = new GLTFLoader();
-const regionsModel = await modelLoader.loadAsync("/Untitled.glb");
+const regionsModel = await modelLoader.loadAsync(asset("/Untitled.glb"));
 const map = regionsModel.scene;
 map.traverse((child)=>{
   if(child.isMesh){
