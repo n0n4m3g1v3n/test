@@ -18,7 +18,7 @@ permissions:
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: true
 
 jobs:
@@ -34,20 +34,18 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: test/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
         run: npm ci
-        working-directory: test
 
       - name: Build frontend
         run: npm run build
-        working-directory: test
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: test/dist
+          path: dist
 
   deploy:
     environment:
@@ -60,4 +58,5 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v4
         uses: actions/deploy-pages@v4
